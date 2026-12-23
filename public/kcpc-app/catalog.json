@@ -1,0 +1,8 @@
+{
+  "fixedL": 10,
+  "datasets": [
+    {"id": "linux", "name": "Linux", "file": "data/linux", "nodes": 30837, "edges": 213217},
+    {"id": "fbwosn", "name": "Fbwosn", "file": "data/fbwosn", "nodes": 63731, "edges": 817090},
+    {"id": "biogrid_mouse", "name": "BioGRID Mouse", "file": "data/biogrid_mouse", "labels": "data/biogrid_id_to_symbol.tsv", "nodes": 12026, "edges": 69447}
+  ]
+}

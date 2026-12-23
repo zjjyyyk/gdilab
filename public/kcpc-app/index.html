@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>KCPC 可视化</title>
+    <link rel="stylesheet" href="./style.css?v=wasm-1" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">K-CLIQUE PERCOLATION</p>
+          <h1>KCPC 社区分析</h1>
+          <p class="subtitle">运行预置数据集，并查看重叠社区结构。</p>
+        </div>
+      </header>
+
+      <section class="card controls-card">
+        <form id="run-form">
+          <label>
+            数据集
+            <select id="dataset" required></select>
+          </label>
+          <label>
+            k 值
+            <input id="k-value" type="number" value="4" min="3" max="50" required />
+          </label>
+          <button id="run-button" type="submit">开始运行</button>
+          <button id="cancel-button" class="secondary hidden" type="button">取消计算</button>
+        </form>
+        <p id="dataset-note" class="muted"></p>
+      </section>
+
+      <section id="status-card" class="card status-card hidden" aria-live="polite">
+        <div class="status-row">
+          <span id="status-dot" class="status-dot"></span>
+          <strong id="status-text">准备中</strong>
+        </div>
+        <p id="error-text" class="error-text"></p>
+      </section>
+
+      <section id="result-section" class="hidden">
+        <div id="metrics" class="metrics-grid"></div>
+
+        <section class="card graph-card">
+          <div class="graph-toolbar">
+            <details id="community-picker" class="community-picker">
+              <summary><span>选择 KCPC</span><span id="selected-count" class="muted">已选 0 个</span></summary>
+              <div class="picker-panel">
+                <input id="community-filter" type="search" placeholder="按 KCPC 编号筛选" aria-label="按 KCPC 编号筛选" />
+                <div id="community-list" class="community-list" role="group" aria-label="KCPC 多选列表"></div>
+                <p class="picker-help">勾选多个 KCPC；点击上方按钮可收起列表。</p>
+              </div>
+            </details>
+            <div id="graph-note" class="muted"></div>
+          </div>
+
+          <div class="graph-layout">
+            <div class="canvas-wrap">
+              <canvas id="graph-canvas"></canvas>
+              <div id="graph-message" class="graph-message hidden" role="alert"></div>
+              <div id="graph-legend" class="legend hidden"></div>
+            </div>
+            <aside id="node-detail" class="node-detail">
+              <h2>节点信息</h2>
+              <p class="muted">点击图中的节点查看详情。</p>
+            </aside>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js?v=wasm-1"></script>
+  </body>
+</html>
